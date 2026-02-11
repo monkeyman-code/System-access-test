@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECURE SYSTEM ACCESS</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+            transition: background-color 2s ease;
+            overflow: hidden;
+        }
+
+        #terminal {
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border: 2px solid #00ff41;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10;
+            transition: all 1.5s ease;
+        }
+
+        /* Hacker Green Styles */
+        .hacker-text { color: #00ff41; }
+        .hacker-input {
+            background: transparent;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 10px;
+            text-align: center;
+            width: 80%;
+            outline: none;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+        .hacker-btn {
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 10px 25px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Pink Letter Styles */
+        .pink-theme {
+            background-color: #ffebee !important; /* Soft Pink Background */
+        }
+        .pink-terminal {
+            background-color: #ffffff !important;
+            border-color: #ff80ab !important;
+            color: #c2185b !important;
+            box-shadow: 0 0 30px rgba(255, 128, 171, 0.5) !important;
+        }
+
+        #final-message {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: left;
+            white-space: pre-wrap;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .hidden { display: none; }
+        .blink { animation: blinker 0.8s infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        #status-header {
+            transition: color 1.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal">
+        <div id="login-screen">
+            <h1 class="hacker-text">SYSTEM LOCK <span class="blink">_</span></h1>
+            <p style="color: #888; font-size: 0.8rem;">ENCRYPTED DATA DETECTED</p>
+            <input type="password" id="password-input" class="hacker-input" placeholder="ENTER ACCESS CODE" autofocus>
+            <div id="error-msg" style="color: #ff3131; display: none; margin-bottom: 10px; font-size: 0.8rem;">ACCESS DENIED</div>
+            <button class="hacker-btn" onclick="checkPassword()">Decrypt</button>
+        </div>
+
+        <div id="message-screen" class="hidden">
+            <h1 id="status-header" style="color: #00ff41;">DECRYPTION COMPLETE</h1>
+            <hr id="divider" style="border: 0.5px solid #00ff41; margin: 20px 0;">
+            <div id="final-message"></div>
+        </div>
+    </div>
+
+    <script>
+        const correctPassword = "143";
+        const messageText = `Ha! Got you again.
+
+Anyway, I know we’ve had some fights these past few days, and I’m sorry for that. 
+
+But even though we fight, I’d still pick you every time. My goal is to make you happy and feel loved. 
+
+I’ll never get tired of saying "I love you" to you, and I am really, really proud of you. 💖`;
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            if (input === correctPassword) {
+                unlock();
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+                document.getElementById('password-input').value = '';
+                
+                // Shake effect on error
+                const t = document.getElementById('terminal');
+                t.style.transform = "translateX(5px)";
+                setTimeout(()=> t.style.transform = "translateX(-5px)", 50);
+                setTimeout(()=> t.style.transform = "translateX(0px)", 100);
+            }
+        }
+
+        function unlock() {
+            // Trigger Theme Switch
+            document.body.classList.add('pink-theme');
+            document.getElementById('terminal').classList.add('pink-terminal');
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('message-screen').classList.remove('hidden');
+            
+            // Refine text colors for the new theme
+            document.getElementById('status-header').style.color = '#ad1457';
+            document.getElementById('divider').style.borderColor = '#ff80ab';
+            
+            // Start Typewriter
+            typeWriterEffect(messageText, 'final-message');
+        }
+
+        function typeWriterEffect(text, elementId) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        // Allow "Enter" key to submit
+        document.getElementById('password-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+    </script>
+</body>
+</html>
